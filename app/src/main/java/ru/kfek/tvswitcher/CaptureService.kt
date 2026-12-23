@@ -65,7 +65,7 @@ class CaptureService : Service() {
         format.setInteger(MediaFormat.KEY_BIT_RATE, BITRATE)
         format.setInteger(MediaFormat.KEY_FRAME_RATE, FPS)
         format.setInteger(MediaFormat.KEY_I_FRAME_INTERVAL, 1)
-        codec = MediaCodec.createEncoderByType(MediaFormat.MIME_TYPE_VIDEO_AVC).apply {
+        codec = MediaCodec.createEncoderByType(MediaFormat.MIMETYPE_VIDEO_AVC).apply {
             configure(format, null, null, MediaCodec.CONFIGURE_FLAG_ENCODE)
             val surface = createInputSurface()
             start()
