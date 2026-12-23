@@ -17,6 +17,8 @@ import java.net.DatagramSocket
 import java.net.InetAddress
 import java.nio.ByteBuffer
 import java.util.concurrent.atomic.AtomicBoolean
+import android.media.MediaCodecInfo
+import android.media.MediaFormat
 
 /** Prototype sender: H.264 over RTP/UDP to PC port 47657. */
 class CaptureService : Service() {
@@ -60,8 +62,8 @@ class CaptureService : Service() {
         projection = pm.getMediaProjection(code, data)
         projection?.registerCallback(object : MediaProjection.Callback() { override fun onStop() { stopSelf() } }, null)
         udp = DatagramSocket()
-        val format = MediaFormat.createVideoFormat(MediaFormat.MIME_TYPE_VIDEO_AVC, WIDTH, HEIGHT)
-        format.setInteger(MediaFormat.KEY_COLOR_FORMAT, MediaCodecInfo.COLOR_FormatSurface)
+        val format = MediaFormat.createVideoFormat(MediaFormat.MIMETYPE_VIDEO_AVC, WIDTH, HEIGHT)
+        format.setInteger(MediaFormat.KEY_COLOR_FORMAT, MediaCodecInfo.CodecCapabilities.COLOR_FormatSurface)
         format.setInteger(MediaFormat.KEY_BIT_RATE, BITRATE)
         format.setInteger(MediaFormat.KEY_FRAME_RATE, FPS)
         format.setInteger(MediaFormat.KEY_I_FRAME_INTERVAL, 1)
