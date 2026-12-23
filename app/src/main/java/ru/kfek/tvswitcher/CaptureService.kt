@@ -17,8 +17,6 @@ import java.net.DatagramSocket
 import java.net.InetAddress
 import java.nio.ByteBuffer
 import java.util.concurrent.atomic.AtomicBoolean
-import android.media.MediaCodecInfo
-import android.media.MediaFormat
 
 /** Prototype sender: H.264 over RTP/UDP to PC port 47657. */
 class CaptureService : Service() {
